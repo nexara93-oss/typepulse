@@ -1,0 +1,3 @@
+# TypePulse - Requirements
+# Pure Python stdlib server - no external packages needed
+gunicorn==21.2.0

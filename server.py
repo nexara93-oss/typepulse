@@ -341,7 +341,7 @@ class APIHandler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     init_db()
-    PORT = 8080
+    PORT = int(os.environ.get('PORT', 8080))
     local_ip = get_local_ip()
 
     server = http.server.HTTPServer(('0.0.0.0', PORT), APIHandler)
