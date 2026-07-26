@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>TypePulse - اختبار سرعة الكتابة مجاناً | Typing Speed Test</title>
+    <meta name="description" content="اختبر سرعة كتابتك مجاناً وتنافس مع لاعبين حول العالم. قياس WPM والدقة مع إحصائيات مباشرة. Free online typing speed test with real-time WPM, accuracy tracking and global rankings.">
+    <meta name="keywords" content="typing speed test, اختبار سرعة الكتابة, WPM, typing test online, learn to type fast, speed typing game, typing challenge, free typing, اختبار كتابة مجاني, سرعة الكتابة, كتابة بالعربية, Arabic typing test, English typing speed, typing race, keyboard typing test, online typing practice">
+    <meta name="author" content="TypePulse">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="googlebot" content="index, follow">
+    <meta name="theme-color" content="#080c18">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:title" content="TypePulse - اختبار سرعة الكتابة مجاناً">
+    <meta property="og:description" content="اختبر سرعتك في الكتابة وتنافس مع لاعبين حول العالم. مجاناً وبدون تسجيل.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TypePulse">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TypePulse - اختبار سرعة الكتابة">
+    <meta name="twitter:description" content="اختبر سرعتك في الكتابة مجاناً وتنافس مع لاعبين حول العالم">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TypePulse",
+        "description": "Free online typing speed test with WPM, accuracy tracking and global rankings",
+        "url": "",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": ["ar", "en"]
+    }
+    </script>
+</head>
+<body>
+    <div id="particles"></div>
+    <div id="app">
+        <!-- ============ AUTH PAGE ============ -->
+        <section id="page-auth" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-logo">
+                        <div class="logo-icon">
+                            <div class="auth-logo-animated">
+                                <img src="logo.png" alt="TypePulse" class="auth-logo-img">
+                                <svg class="clock-overlay" width="80" height="80" viewBox="0 0 120 120" fill="none">
+                                    <circle cx="60" cy="28" r="12" fill="none" stroke="rgba(59,130,246,0.4)" stroke-width="2"/>
+                                    <line class="clock-hand" x1="60" y1="28" x2="60" y2="16" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+                                    <line class="clock-hand-fast" x1="60" y1="28" x2="68" y2="30" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
+                                    <circle cx="60" cy="28" r="2" fill="#3b82f6"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h1>Type<span>Pulse</span></h1>
+                        <p class="auth-subtitle" data-ar="اختبر سرعتك في الكتابة وتنافس مع اللاعبين حول العالم" data-en="Test your typing speed and compete with players worldwide">اختبر سرعتك في الكتابة وتنافس مع اللاعبين حول العالم</p>
+                    </div>
+                    <div id="auth-login" class="auth-form active">
+                        <h2 data-ar="تسجيل الدخول" data-en="Sign In">تسجيل الدخول</h2>
+                        <div class="input-group">
+                            <label data-ar="اسم المستخدم" data-en="Username">اسم المستخدم</label>
+                            <input type="text" id="login-username" data-placeholder-ar="أدخل اسم المستخدم" data-placeholder-en="Enter username" placeholder="أدخل اسم المستخدم" autocomplete="username">
+                        </div>
+                        <div class="input-group">
+                            <label data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+                            <input type="password" id="login-password" data-placeholder-ar="أدخل كلمة المرور" data-placeholder-en="Enter password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+                        </div>
+                        <button class="btn-primary btn-full" id="btn-login" data-ar="دخول" data-en="Sign In">دخول</button>
+                        <p class="auth-switch"><span data-ar="ما عندك حساب؟" data-en="Don't have an account?">ما عندك حساب؟</span> <a id="show-register" data-ar="سجل هنا" data-en="Register here">سجل هنا</a></p>
+                    </div>
+                    <div id="auth-register" class="auth-form">
+                        <h2 data-ar="إنشاء حساب جديد" data-en="Create Account">إنشاء حساب جديد</h2>
+                        <div class="avatar-upload" id="avatar-upload">
+                            <div class="avatar-preview" id="avatar-preview">
+                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <span data-ar="اختر صورة" data-en="Choose photo">اختر صورة</span>
+                            </div>
+                            <input type="file" id="avatar-input" accept="image/*" hidden>
+                        </div>
+                        <div class="input-group">
+                            <label data-ar="اسم المستخدم" data-en="Username">اسم المستخدم</label>
+                            <input type="text" id="reg-username" data-placeholder-ar="اختر اسم مستخدم" data-placeholder-en="Choose a username" placeholder="اختر اسم مستخدم" autocomplete="username">
+                        </div>
+                        <div class="input-group">
+                            <label data-ar="الدولة" data-en="Country">الدولة</label>
+                            <select id="reg-country">
+                                <option value="" data-ar="اختر دولتك" data-en="Select your country">اختر دولتك</option>
+                                <option value="MA">🇲🇦 المغرب / Morocco</option>
+                                <option value="US">🇺🇸 الولايات المتحدة / USA</option>
+                                <option value="RU">🇷🇺 روسيا / Russia</option>
+                                <option value="SA">🇸🇦 السعودية / Saudi Arabia</option>
+                                <option value="EG">🇪🇬 مصر / Egypt</option>
+                                <option value="FR">🇫🇷 فرنسا / France</option>
+                                <option value="BR">🇧🇷 البرازيل / Brazil</option>
+                                <option value="DE">🇩🇪 ألمانيا / Germany</option>
+                                <option value="JP">🇯🇵 اليابان / Japan</option>
+                                <option value="TR">🇹🇷 تركيا / Turkey</option>
+                                <option value="GB">🇬🇧 بريطانيا / UK</option>
+                                <option value="IN">🇮🇳 الهند / India</option>
+                                <option value="CN">🇨🇳 الصين / China</option>
+                                <option value="MX">🇲🇽 المكسيك / Mexico</option>
+                                <option value="IT">🇮🇹 إيطاليا / Italy</option>
+                                <option value="KR">🇰🇷 كوريا الجنوبية / South Korea</option>
+                                <option value="CA">🇨🇦 كندا / Canada</option>
+                                <option value="AU">🇦🇺 أستراليا / Australia</option>
+                                <option value="AR">🇦🇷 الأرجنتين / Argentina</option>
+                                <option value="DZ">🇩🇿 الجزائر / Algeria</option>
+                                <option value="TN">🇹🇳 تونس / Tunisia</option>
+                                <option value="IQ">🇮🇶 العراق / Iraq</option>
+                                <option value="AE">🇦🇪 الإمارات / UAE</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+                            <input type="password" id="reg-password" data-placeholder-ar="اختر كلمة مرور قوية" data-placeholder-en="Choose a strong password" placeholder="اختر كلمة مرور قوية" autocomplete="new-password">
+                        </div>
+                        <div class="input-group">
+                            <label data-ar="تأكيد كلمة المرور" data-en="Confirm Password">تأكيد كلمة المرور</label>
+                            <input type="password" id="reg-password2" data-placeholder-ar="أعد إدخال كلمة المرور" data-placeholder-en="Re-enter password" placeholder="أعد إدخال كلمة المرور" autocomplete="new-password">
+                        </div>
+                        <button class="btn-primary btn-full" id="btn-register" data-ar="إنشاء حساب" data-en="Create Account">إنشاء حساب</button>
+                        <p class="auth-switch"><span data-ar="عندك حساب؟" data-en="Already have an account?">عندك حساب؟</span> <a id="show-login" data-ar="سجل دخول" data-en="Sign in">سجل دخول</a></p>
+                    </div>
+                    <div class="auth-error" id="auth-error"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MAIN PAGE ============ -->
+        <section id="page-main" class="page active">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <div class="nav-logo-animated">
+                        <img src="logo.png" alt="TypePulse" class="nav-logo-img">
+                        <svg class="nav-clock-overlay" width="30" height="30" viewBox="0 0 120 120" fill="none">
+                            <circle cx="60" cy="28" r="12" fill="none" stroke="rgba(59,130,246,0.3)" stroke-width="2"/>
+                            <line class="nav-clock-hand" x1="60" y1="28" x2="60" y2="18" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
+                            <line class="nav-clock-hand-fast" x1="60" y1="28" x2="66" y2="30" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="60" cy="28" r="1.5" fill="#3b82f6"/>
+                        </svg>
+                    </div>
+                    <span>Type<span>Pulse</span></span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" data-page="home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                    <a href="#" class="nav-link" data-page="ranking" data-ar="الترتيب" data-en="Ranking">الترتيب</a>
+                    <a href="#" class="nav-link" data-page="challenge" data-ar="تحدي" data-en="Challenge">تحدي</a>
+                </div>
+                <div class="nav-user">
+                    <button class="btn-icon theme-toggle" id="btn-theme" title="Toggle Theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                    <button class="btn-icon lang-toggle" id="btn-lang" title="Toggle Language">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span class="lang-label" id="lang-label">EN</span>
+                    </button>
+                    <div class="coin-display" id="coin-display" style="display:none;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold);"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9.5c0-1.38-1.34-2.5-3-2.5s-3 1.12-3 2.5 1.34 2.5 3 2.5 3 1.12 3 2.5-1.34 2.5-3 2.5"/></svg>
+                        <span id="user-coins">0</span>
+                    </div>
+                    <div class="user-avatar-nav" id="nav-avatar" style="display:none;"></div>
+                    <span id="nav-username" style="display:none;"></span>
+                    <button class="btn-primary btn-sm" id="btn-login-nav" style="display:inline-flex;" data-ar="دخول" data-en="Sign In">دخول</button>
+                    <button class="btn-icon" id="btn-logout" title="Logout" style="display:none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- HOME -->
+            <div id="content-home" class="content active">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span data-ar="مجاناً" data-en="Free">مجاناً</span>
+                        </div>
+                        <h2 class="hero-title">
+                            <span data-ar="اختبر" data-en="Test your">اختبر</span>
+                            <span class="gradient-text" data-ar="سرعة كتابتك" data-en="typing speed">سرعة كتابتك</span>
+                            <span data-ar="الآن" data-en="now">الآن</span>
+                        </h2>
+                        <p class="hero-desc" data-ar="تنافس مع لاعبين حول العالم واربح عملات افتراضية" data-en="Compete with players worldwide and earn virtual coins">تنافس مع لاعبين حول العالم واربح عملات افتراضية</p>
+                        <div class="settings-row">
+                            <div class="setting-pill">
+                                <label data-ar="المدة" data-en="Duration">المدة</label>
+                                <div class="pill-group">
+                                    <button class="pill active" data-time="15">15</button>
+                                    <button class="pill" data-time="30">30</button>
+                                    <button class="pill" data-time="60">60</button>
+                                    <button class="pill" data-time="120">120</button>
+                                </div>
+                            </div>
+                            <div class="setting-pill">
+                                <label data-ar="اللغة" data-en="Language">اللغة</label>
+                                <div class="pill-group">
+                                    <button class="pill text-lang active" data-tl="ar" data-ar="عربي" data-en="Arabic">عربي</button>
+                                    <button class="pill text-lang" data-tl="en" data-ar="إنجليزي" data-en="English">إنجليزي</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-icon timer-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line class="timer-hand-slow" x1="12" y1="12" x2="12" y2="7"/><line class="timer-hand-fast" x1="12" y1="12" x2="15" y2="14"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-val" id="live-timer">30</span>
+                            <span class="stat-lbl" data-ar="الوقت" data-en="Time">الوقت</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon wpm-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-val" id="live-wpm">0</span>
+                            <span class="stat-lbl">WPM</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon acc-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-val" id="live-accuracy">100%</span>
+                            <span class="stat-lbl" data-ar="الدقة" data-en="Accuracy">الدقة</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon err-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-val" id="live-errors">0</span>
+                            <span class="stat-lbl" data-ar="الأخطاء" data-en="Errors">الأخطاء</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="typing-zone">
+                    <div class="text-display" id="text-display"></div>
+                    <textarea id="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-placeholder-ar="اضغط هنا للبدء..." data-placeholder-en="Click here to start..." placeholder="اضغط هنا للبدء..."></textarea>
+                    <div class="typing-progress">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button class="btn-secondary" id="btn-reset">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                        <span data-ar="إعادة" data-en="Reset">إعادة</span>
+                    </button>
+                </div>
+
+                <div class="results-card" id="results-card">
+                    <div class="results-header">
+                        <h3 data-ar="النتيجة" data-en="Result">النتيجة</h3>
+                        <div class="reward-badge" id="reward-badge">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold);"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9.5c0-1.38-1.34-2.5-3-2.5s-3 1.12-3 2.5 1.34 2.5 3 2.5 3 1.12 3 2.5-1.34 2.5-3 2.5"/></svg>
+                            <span id="reward-amount">+0</span>
+                        </div>
+                    </div>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="ri-value" id="final-wpm">0</span>
+                            <span class="ri-label">WPM</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="ri-value" id="final-accuracy">0%</span>
+                            <span class="ri-label" data-ar="الدقة" data-en="Accuracy">الدقة</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="ri-value" id="final-correct">0</span>
+                            <span class="ri-label" data-ar="كلمات صحيحة" data-en="Correct Words">كلمات صحيحة</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="ri-value" id="final-errors">0</span>
+                            <span class="ri-label" data-ar="أخطاء" data-en="Errors">أخطاء</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="best-score-card" id="best-score-card">
+                    <h4>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold); vertical-align: middle; margin-right: 3px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span data-ar="أفضل نتيجة" data-en="Best Score">أفضل نتيجة</span>
+                    </h4>
+                    <div class="best-info">
+                        <span><strong>WPM:</strong> <span id="best-wpm">0</span></span>
+                        <span><strong data-ar="الدقة" data-en="Accuracy">الدقة</strong>: <span id="best-acc">0%</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RANKING -->
+            <div id="content-ranking" class="content">
+                <div class="ranking-container">
+                    <div class="ranking-header">
+                        <h2>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold); vertical-align: middle; margin-right: 5px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <span data-ar="لوحة الشرف" data-en="Hall of Fame">لوحة الشرف</span>
+                        </h2>
+                        <div class="ranking-tabs">
+                            <button class="tab active" data-tab="world" data-ar="العالمي" data-en="Global">العالمي</button>
+                            <button class="tab" data-tab="country" data-ar="الدولي" data-en="By Country">الدولي</button>
+                        </div>
+                    </div>
+                    <div id="tab-world" class="tab-content active">
+                        <div class="podium" id="world-podium"></div>
+                        <div class="ranking-list" id="world-ranking-list"></div>
+                    </div>
+                    <div id="tab-country" class="tab-content">
+                        <div class="country-select">
+                            <select id="country-filter">
+                                <option value="MA">🇲🇦 المغرب / Morocco</option>
+                                <option value="US">🇺🇸 الولايات المتحدة / USA</option>
+                                <option value="RU">🇷🇺 روسيا / Russia</option>
+                                <option value="SA">🇸🇦 السعودية / Saudi Arabia</option>
+                                <option value="EG">🇪🇬 مصر / Egypt</option>
+                                <option value="FR">🇫🇷 فرنسا / France</option>
+                                <option value="BR">🇧🇷 البرازيل / Brazil</option>
+                                <option value="DE">🇩🇪 ألمانيا / Germany</option>
+                                <option value="JP">🇯🇵 اليابان / Japan</option>
+                                <option value="TR">🇹🇷 تركيا / Turkey</option>
+                                <option value="GB">🇬🇧 بريطانيا / UK</option>
+                                <option value="IN">🇮🇳 الهند / India</option>
+                                <option value="CN">🇨🇳 الصين / China</option>
+                                <option value="DZ">🇩🇿 الجزائر / Algeria</option>
+                                <option value="TN">🇹🇳 تونس / Tunisia</option>
+                                <option value="IQ">🇮🇶 العراق / Iraq</option>
+                                <option value="AE">🇦🇪 الإمارات / UAE</option>
+                            </select>
+                        </div>
+                        <div class="podium" id="country-podium"></div>
+                        <div class="ranking-list" id="country-ranking-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHALLENGE -->
+            <div id="content-challenge" class="content">
+                <div class="challenge-container">
+                    <div class="challenge-header">
+                        <h2>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent); vertical-align: middle; margin-right: 5px;"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 10.33 9.33 11 8.5 11h-5C2.67 11 2 10.33 2 9.5S2.67 8 3.5 8h5c.83 0 1.5.67 1.5 1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+                            <span data-ar="تحدي سريع" data-en="Quick Challenge">تحدي سريع</span>
+                        </h2>
+                        <p data-ar="تحدي لاعب آخر في سرعة الكتابة" data-en="Challenge another player in typing speed">تحدي لاعب آخر في سرعة الكتابة</p>
+                    </div>
+                    <div id="challenge-setup" class="challenge-setup active">
+                        <div class="challenge-settings">
+                            <div class="setting-pill">
+                                <label data-ar="المدة" data-en="Duration">المدة</label>
+                                <div class="pill-group">
+                                    <button class="pill chall-time active" data-chtime="30">30s</button>
+                                    <button class="pill chall-time" data-chtime="60">60s</button>
+                                </div>
+                            </div>
+                            <div class="challenge-cost">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold);"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9.5c0-1.38-1.34-2.5-3-2.5s-3 1.12-3 2.5 1.34 2.5 3 2.5 3 1.12 3 2.5-1.34 2.5-3 2.5"/></svg>
+                                <span data-ar="التكلفة:" data-en="Cost:">التكلفة:</span> <strong>10</strong> <span data-ar="عملات" data-en="coins">عملات</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary btn-large" id="btn-start-challenge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-left: 5px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span data-ar="ابدأ التحدي" data-en="Start Challenge">ابدأ التحدي</span>
+                        </button>
+                    </div>
+                    <div id="challenge-active" class="challenge-active">
+                        <div class="challenge-players">
+                            <div class="player-card you">
+                                <div class="player-avatar" id="ch-your-avatar"></div>
+                                <span class="player-name" id="ch-your-name" data-ar-default="أنت" data-en-default="You">أنت</span>
+                                <div class="player-stats">
+                                    <span class="ps-wpm">WPM: <strong id="ch-your-wpm">0</strong></span>
+                                    <span class="ps-acc"><span data-ar="الدقة" data-en="Acc">الدقة</span>: <strong id="ch-your-acc">100%</strong></span>
+                                </div>
+                                <div class="player-progress"><div class="pp-bar" id="ch-your-progress"></div></div>
+                            </div>
+                            <div class="vs-badge">VS</div>
+                            <div class="player-card opponent">
+                                <div class="player-avatar" id="ch-opp-avatar"></div>
+                                <span class="player-name" id="ch-opp-name" data-ar-default="الخصم" data-en-default="Opponent">الخصم</span>
+                                <div class="player-stats">
+                                    <span class="ps-wpm">WPM: <strong id="ch-opp-wpm">0</strong></span>
+                                    <span class="ps-acc"><span data-ar="الدقة" data-en="Acc">الدقة</span>: <strong id="ch-opp-acc">100%</strong></span>
+                                </div>
+                                <div class="player-progress"><div class="pp-bar opp" id="ch-opp-progress"></div></div>
+                            </div>
+                        </div>
+                        <div class="challenge-timer" id="ch-timer">30</div>
+                        <div class="typing-zone challenge-typing">
+                            <div class="text-display" id="ch-text-display"></div>
+                            <textarea id="ch-typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-placeholder-ar="اكتب هنا..." data-placeholder-en="Type here..." placeholder="اكتب هنا..."></textarea>
+                        </div>
+                    </div>
+                    <div id="challenge-result" class="challenge-result">
+                        <div class="cr-banner" id="cr-banner">
+                            <h2 id="cr-result-text">فوز!</h2>
+                        </div>
+                        <div class="cr-stats">
+                            <div class="cr-player">
+                                <h4 id="cr-your-name">أنت</h4>
+                                <div class="cr-stat"><span>WPM</span><strong id="cr-your-wpm">0</strong></div>
+                                <div class="cr-stat"><span data-ar="الدقة" data-en="Accuracy">الدقة</span><strong id="cr-your-acc">0%</strong></div>
+                                <div class="cr-stat"><span data-ar="أخطاء" data-en="Errors">أخطاء</span><strong id="cr-your-err">0</strong></div>
+                            </div>
+                            <div class="cr-vs">VS</div>
+                            <div class="cr-player">
+                                <h4 id="cr-opp-name">الخصم</h4>
+                                <div class="cr-stat"><span>WPM</span><strong id="cr-opp-wpm">0</strong></div>
+                                <div class="cr-stat"><span data-ar="الدقة" data-en="Accuracy">الدقة</span><strong id="cr-opp-acc">0%</strong></div>
+                                <div class="cr-stat"><span data-ar="أخطاء" data-en="Errors">أخطاء</span><strong id="cr-opp-err">0</strong></div>
+                            </div>
+                        </div>
+                        <div class="cr-reward" id="cr-reward"></div>
+                        <button class="btn-primary" id="btn-ch-again" data-ar="تحدي مرة أخرى" data-en="Challenge Again">تحدي مرة أخرى</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/effects.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ranking.js"></script>
+    <script src="js/challenge.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
