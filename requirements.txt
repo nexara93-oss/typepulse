@@ -1,3 +1,2 @@
-# TypePulse - Requirements
+# TypePulse - Requirements for Vercel
 # Pure Python stdlib server - no external packages needed
-gunicorn==21.2.0
